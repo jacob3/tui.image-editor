@@ -1,4 +1,4 @@
-// Type definitions for TOAST UI Image Editor v3.16.1
+// Type definitions for TOAST UI Image Editor v3.17.0
 // TypeScript Version: 3.2.2
 
 declare namespace tuiImageEditor {
