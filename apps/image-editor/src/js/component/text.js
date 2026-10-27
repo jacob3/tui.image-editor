@@ -484,13 +484,12 @@ class Text extends Component {
 
   /**
    * onSelect handler in fabric canvas
-   * @param {{target: fabric.Object, e: MouseEvent}} fEvent - Fabric event
    * @private
    */
-  _onFabricSelect(fEvent) {
+  _onFabricSelect() {
     this.isPrevEditing = true;
 
-    this.setSelectedInfo(fEvent.target, true);
+    this.setSelectedInfo(this.getCanvas().getActiveObject(), true);
   }
 
   /**
