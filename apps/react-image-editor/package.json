@@ -8,9 +8,7 @@
     "src"
   ],
   "scripts": {
-    "build": "webpack",
-    "storybook": "start-storybook -s ./node_modules/tui-image-editor/dist/svg,.storybook -p 6006",
-    "build-storybook": "build-storybook"
+    "build": "webpack"
   },
   "homepage": "https://github.com/nhn/tui.image-editor",
   "bugs": "https://github.com/nhn/tui.image-editor/issues",
@@ -29,7 +27,7 @@
     "react-dom": "^17.0.2"
   },
   "dependencies": {
-    "fabric": "^4.2.0",
-    "tui-image-editor": "^3.15.2"
+    "fabric": "^5.5.2",
+    "tui-image-editor": "npm:@jacob3/tui-image-editor@^3.16.1"
   }
 }

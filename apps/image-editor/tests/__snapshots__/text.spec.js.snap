@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Text should maintain consistent left and top positions after entering and exiting drawing mode 1`] = `
-Object {
+{
   "angle": 40,
   "backgroundColor": "",
   "charSpacing": 0,
@@ -25,6 +25,7 @@ Object {
   "overline": false,
   "paintFirst": "fill",
   "path": null,
+  "pathAlign": "baseline",
   "pathSide": "left",
   "pathStartOffset": 0,
   "scaleX": 1,
@@ -40,14 +41,14 @@ Object {
   "strokeMiterLimit": 4,
   "strokeUniform": false,
   "strokeWidth": 1,
-  "styles": Object {},
+  "styles": [],
   "text": "testString",
   "textAlign": "left",
   "textBackgroundColor": "",
   "top": 20,
   "type": "i-text",
   "underline": false,
-  "version": "4.6.0",
+  "version": "5.5.2",
   "visible": true,
   "width": 1,
 }

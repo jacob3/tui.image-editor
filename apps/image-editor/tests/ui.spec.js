@@ -69,7 +69,7 @@ describe('UI', () => {
 
     it('should create instance of the menu specified in the option', () => {
       jest.spyOn(ui, '_makeMenuElement');
-      const getConstructorName = (constructor) => constructor.toString().match(/^class (.+?) /)[1];
+      const getConstructorName = (constructor) => constructor.name;
 
       ui._makeSubMenu();
 

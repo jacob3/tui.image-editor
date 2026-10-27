@@ -5,10 +5,10 @@ module.exports = {
   moduleFileExtensions: ['js'],
   testEnvironment: 'jsdom',
   transform: {
-    '^.+\\.js$': 'jest-esm-transformer',
+    '^.+\\.js$': ['babel-jest', { rootMode: 'upward' }],
     '^.+\\.svg$': '<rootDir>/__mocks__/svgMock.js',
   },
-  transformIgnorePatterns: ['<rootDir>/node_modules/'],
+  transformIgnorePatterns: ['/node_modules/'],
   testMatch: ['<rootDir>/**/*.spec.js'],
   clearMocks: true,
   moduleNameMapper: {

@@ -259,7 +259,7 @@ describe('UI', () => {
       imageEditorMock.setBrush = jest.fn();
       drawAction.setColor('#000000');
 
-      expect(imageEditorMock.setBrush).toBeCalledWith({ color: '#000000' });
+      expect(imageEditorMock.setBrush).toHaveBeenCalledWith({ color: '#000000' });
     });
   });
 

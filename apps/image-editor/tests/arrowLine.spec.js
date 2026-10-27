@@ -49,6 +49,6 @@ describe('ArrowLine', () => {
     arrowLine._drawDecoratorPath(linePath);
 
     assertPointsToMatchSnapshots();
-    expect(ctx.closePath).toBeCalledTimes(1);
+    expect(ctx.closePath).toHaveBeenCalledTimes(1);
   });
 });

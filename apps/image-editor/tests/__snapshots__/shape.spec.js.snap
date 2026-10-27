@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Shape Fill - filter type should be the same size as the rectangle that draws the rotated object border 1`] = `
-Object {
+{
   "angle": -40,
   "backgroundColor": "",
   "cropX": -44.01372654341047,
@@ -9,8 +9,8 @@ Object {
   "crossOrigin": null,
   "fill": "rgb(0,0,0)",
   "fillRule": "nonzero",
-  "filters": Array [
-    Object {
+  "filters": [
+    {
       "blocksize": 20,
       "type": "Pixelate",
     },
@@ -40,14 +40,14 @@ Object {
   "strokeWidth": 0,
   "top": 36.82,
   "type": "image",
-  "version": "4.6.0",
+  "version": "5.5.2",
   "visible": true,
   "width": 128.03,
 }
 `;
 
 exports[`Shape Fill - filter type should give the expected result for shapes that go outside the top left area of the canvas 1`] = `
-Object {
+{
   "angle": 0,
   "backgroundColor": "",
   "cropX": -50,
@@ -55,8 +55,8 @@ Object {
   "crossOrigin": null,
   "fill": "rgb(0,0,0)",
   "fillRule": "nonzero",
-  "filters": Array [
-    Object {
+  "filters": [
+    {
       "blocksize": 20,
       "type": "Pixelate",
     },
@@ -86,7 +86,7 @@ Object {
   "strokeWidth": 0,
   "top": 40,
   "type": "image",
-  "version": "4.6.0",
+  "version": "5.5.2",
   "visible": true,
   "width": 200,
 }
