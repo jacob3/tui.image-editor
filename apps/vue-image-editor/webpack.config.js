@@ -13,12 +13,8 @@ module.exports = {
     filename: 'toastui-vue-image-editor.js',
     library: { type: 'commonjs2' },
   },
-  resolve: {
-    alias: {
-      vue: 'vue/dist/vue.js',
-    },
-  },
   externals: {
+    vue: 'vue',
     'tui-image-editor': {
       commonjs: 'tui-image-editor',
       commonjs2: 'tui-image-editor',

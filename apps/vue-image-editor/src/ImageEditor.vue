@@ -2,6 +2,7 @@
   <div ref="tuiImageEditor" style="width: 100%; height: 100%"></div>
 </template>
 <script>
+import { toRaw } from 'vue';
 import ImageEditor from 'tui-image-editor';
 
 const includeUIOptions = {
@@ -13,6 +14,25 @@ const editorDefaultOptions = {
   cssMaxWidth: 700,
   cssMaxHeight: 500,
 };
+const editorEvents = [
+  'addObjectAfter',
+  'addText',
+  'iconCreateEnd',
+  'iconCreateResize',
+  'mousedown',
+  'objectActivated',
+  'objectAdded',
+  'objectMoved',
+  'objectRotated',
+  'objectScaled',
+  'redoStackChanged',
+  'selectionCleared',
+  'selectionCreated',
+  'textChanged',
+  'textEditing',
+  'undoStackChanged',
+];
+
 export default {
   name: 'TuiImageEditor',
   props: {
@@ -27,16 +47,18 @@ export default {
       },
     },
   },
+  emits: editorEvents,
   mounted() {
-    let options = this.options;
+    // Give the editor the plain options instead of the reactive proxy
+    let options = toRaw(this.options);
     if (this.includeUi) {
-      options = Object.assign(includeUIOptions, this.options);
+      options = Object.assign({}, includeUIOptions, options);
     }
     this.editorInstance = new ImageEditor(this.$refs.tuiImageEditor, options);
     this.addEventListener();
   },
-  destroyed() {
-    Object.keys(this.$listeners).forEach((eventName) => {
+  unmounted() {
+    editorEvents.forEach((eventName) => {
       this.editorInstance.off(eventName);
     });
     this.editorInstance.destroy();
@@ -44,7 +66,7 @@ export default {
   },
   methods: {
     addEventListener() {
-      Object.keys(this.$listeners).forEach((eventName) => {
+      editorEvents.forEach((eventName) => {
         this.editorInstance.on(eventName, (...args) => this.$emit(eventName, ...args));
       });
     },

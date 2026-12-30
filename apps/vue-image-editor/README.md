@@ -1,6 +1,6 @@
 # Vue wrapper for TOAST UI Image Editor
 
-> This is a Vue component wrapping [TOAST UI Image Editor](https://github.com/nhn/tui.image-editor).
+> This is a Vue 3 component wrapping [TOAST UI Image Editor](https://github.com/nhn/tui.image-editor).
 
 [![npm version](https://img.shields.io/npm/v/@toast-ui/vue-image-editor.svg)](https://www.npmjs.com/package/@toast-ui/vue-image-editor)
 
@@ -88,7 +88,7 @@ First insert `<tui-image-editor>` in the template or html. `includeUi` and `opti
 <tui-image-editor :include-ui="useDefaultUI" :options="options"></tui-image-editor>
 ```
 
-Load ImageEditor component and then add it to the `components` in your component or Vue instance.
+Load ImageEditor component and then add it to the `components` in your component.
 
 ```js
 import 'tui-color-picker/dist/tui-color-picker.css';
@@ -135,11 +135,19 @@ You can use `includeUi` and `options` props. Example of each props is in the [Ge
 ### Events
 
 - addText: The event when 'TEXT' drawing mode is enabled and click non-object area.
+- addObjectAfter: The event after an object is added.
+- iconCreateEnd: The event when drawing an icon ends.
+- iconCreateResize: The event when an icon is resized while drawing it.
 - mousedown: The mouse down event with position x, y on canvas
 - objectActivated: The event when object is selected(aka activated).
+- objectAdded: The event when an object is added.
 - objectMoved: The event when object is moved.
+- objectRotated: The event when object is rotated.
 - objectScaled: The event when scale factor is changed.
 - redoStackChanged: Redo stack changed event
+- selectionCleared: The event when the selection is cleared.
+- selectionCreated: The event when a selection is created.
+- textChanged: The event when the text of a text object is changed.
 - textEditing: The event which starts to edit text object.
 - undoStackChanged: Undo stack changed event
 
