@@ -1,10 +1,11 @@
-import { fabric } from 'fabric';
+import { Rect } from 'fabric';
 import Graphics from '@/graphics';
 import {
   setCachedUndoDataForDimension,
   getCachedUndoDataForDimension,
   makeSelectionUndoData,
   makeSelectionUndoDatum,
+  resetSelectionTransform,
 } from '@/helper/selectionModifyHelper';
 
 describe('selectionModifyHelper', () => {
@@ -21,8 +22,8 @@ describe('selectionModifyHelper', () => {
 
   beforeEach(() => {
     graphics = new Graphics(document.createElement('canvas'));
-    obj1 = new fabric.Rect(rectOption);
-    obj2 = new fabric.Rect(rectOption);
+    obj1 = new Rect(rectOption);
+    obj2 = new Rect(rectOption);
   });
 
   it('should set/get cached undo data', () => {
@@ -49,7 +50,44 @@ describe('selectionModifyHelper', () => {
     });
   });
 
+  it('should keep the flip of the selected objects', () => {
+    obj1.set({ flipX: true });
+    const selection = graphics.getActiveSelectionFromObjects([obj1, obj2]);
+
+    makeSelectionUndoData(selection, (obj) => obj);
+
+    expect(obj1.flipX).toBe(true);
+    expect(obj2.flipX).toBe(false);
+  });
+
+  it('should move the transformation of the selection to the objects', () => {
+    obj2.set({ left: 100 });
+    const selection = graphics.getActiveSelectionFromObjects([obj1, obj2]);
+    selection.set({ scaleX: 2, scaleY: 3 });
+    const centers = [obj1, obj2].map((obj) => obj.getCenterPoint());
+
+    resetSelectionTransform(selection);
+
+    expect(selection).toMatchObject({ scaleX: 1, scaleY: 1, angle: 0 });
+    expect(selection.getObjects()).toEqual([obj1, obj2]);
+    [obj1, obj2].forEach((obj, index) => {
+      const { x, y } = obj.getCenterPoint();
+      expect(x).toBeCloseTo(centers[index].x);
+      expect(y).toBeCloseTo(centers[index].y);
+      expect(obj).toMatchObject({ scaleX: 2, scaleY: 3 });
+    });
+  });
+
   describe('makeSelectionUndoDatum', () => {
+    it('should contain the unchanged transformation of a single object', () => {
+      expect(makeSelectionUndoDatum(1, new Rect({ width: 10 }), false)).toMatchObject({
+        id: 1,
+        width: 10,
+        angle: 0,
+        flipX: false,
+      });
+    });
+
     it('should return undo datum', () => {
       const result = makeSelectionUndoDatum(1, obj1, true);
 
@@ -62,6 +100,10 @@ describe('selectionModifyHelper', () => {
         angle: obj1.angle,
         scaleX: obj1.scaleX,
         scaleY: obj1.scaleY,
+        skewX: obj1.skewX,
+        skewY: obj1.skewY,
+        flipX: obj1.flipX,
+        flipY: obj1.flipY,
       });
     });
   });

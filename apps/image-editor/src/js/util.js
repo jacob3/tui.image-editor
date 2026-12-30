@@ -261,7 +261,7 @@ export function cls(str = '', prefix = '') {
  */
 export function changeOrigin(fObject, origin) {
   const { originX, originY } = origin;
-  const { x: left, y: top } = fObject.getPointByOrigin(originX, originY);
+  const { x: left, y: top } = fObject.getPositionByOrigin(originX, originY);
 
   fObject.set({
     left,

@@ -70,11 +70,11 @@ function hasCenterOrigin(shape) {
  * @ignore
  */
 function adjustOriginByStartPoint(pointer, shape) {
-  const centerPoint = shape.getPointByOrigin('center', 'center');
+  const centerPoint = shape.getPositionByOrigin('center', 'center');
   const angle = -shape.angle;
   const originPositions = getPositionsOfRotatedOrigin(centerPoint, pointer, angle);
   const { originX, originY } = originPositions;
-  const origin = shape.getPointByOrigin(originX, originY);
+  const origin = shape.getPositionByOrigin(originX, originY);
   const left = shape.left - (centerPoint.x - origin.x);
   const top = shape.top - (centerPoint.y - origin.y);
 
@@ -178,10 +178,10 @@ module.exports = {
    * @param {fabric.Object} shape - Shape object
    */
   setOrigins(shape) {
-    const leftTopPoint = shape.getPointByOrigin('left', 'top');
-    const rightTopPoint = shape.getPointByOrigin('right', 'top');
-    const rightBottomPoint = shape.getPointByOrigin('right', 'bottom');
-    const leftBottomPoint = shape.getPointByOrigin('left', 'bottom');
+    const leftTopPoint = shape.getPositionByOrigin('left', 'top');
+    const rightTopPoint = shape.getPositionByOrigin('right', 'top');
+    const rightBottomPoint = shape.getPositionByOrigin('right', 'bottom');
+    const leftBottomPoint = shape.getPositionByOrigin('left', 'bottom');
 
     shape.origins = {
       lt: leftTopPoint,
@@ -217,9 +217,9 @@ module.exports = {
    * @param {fabric.Object} shape - Shape object
    */
   adjustOriginToCenter(shape) {
-    const centerPoint = shape.getPointByOrigin('center', 'center');
+    const centerPoint = shape.getPositionByOrigin('center', 'center');
     const { originX, originY } = shape;
-    const origin = shape.getPointByOrigin(originX, originY);
+    const origin = shape.getPositionByOrigin(originX, originY);
     const left = shape.left + (centerPoint.x - origin.x);
     const top = shape.top + (centerPoint.y - origin.y);
 

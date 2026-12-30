@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { Canvas } from 'fabric';
 import Cropzone from '@/extension/cropzone';
 
 describe('Cropzone', () => {
@@ -16,7 +16,7 @@ describe('Cropzone', () => {
     lockScalingFlip: true,
     lockRotation: true,
   };
-  const canvas = new fabric.Canvas();
+  const canvas = new Canvas();
   canvas.height = 400;
   canvas.width = 300;
 

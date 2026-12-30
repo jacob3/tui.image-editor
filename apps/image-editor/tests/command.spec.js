@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { FabricImage, Rect } from 'fabric';
 import Graphics from '@/graphics';
 import Invoker from '@/invoker';
 import commandFactory from '@/factory/command';
@@ -17,6 +17,8 @@ import changeShapeCommand from '@/command/changeShape';
 import clearObjectsCommand from '@/command/clearObjects';
 import removeObjectCommand from '@/command/removeObject';
 import resizeCommand from '@/command/resize';
+import Circle from '@/extension/circle';
+import Cropzone from '@/extension/cropzone';
 
 import img1 from 'fixtures/sampleImage.jpg';
 import img2 from 'fixtures/TOAST UI Component.png';
@@ -43,7 +45,7 @@ describe('commandFactory', () => {
     dimensions = { width: 100, height: 100 };
     graphics = new Graphics(document.createElement('canvas'));
     invoker = new Invoker();
-    mockImage = new fabric.Image(null, dimensions);
+    mockImage = new FabricImage(null, dimensions);
 
     graphics.setCanvasImage('', mockImage);
     canvas = graphics.getCanvas();
@@ -107,7 +109,7 @@ describe('commandFactory', () => {
     let obj;
 
     beforeEach(() => {
-      obj = new fabric.Rect();
+      obj = new Rect();
     });
 
     it('should stamp object', async () => {
@@ -134,8 +136,8 @@ describe('commandFactory', () => {
     let obj;
 
     beforeEach(() => {
-      canvas.getPointer = jest.fn();
-      obj = new fabric.Rect({
+      canvas.getScenePoint = jest.fn();
+      obj = new Rect({
         width: 10,
         height: 10,
         top: 10,
@@ -195,7 +197,7 @@ describe('commandFactory', () => {
   });
 
   describe('loadImageCommand', () => {
-    const img = new fabric.Image(img1);
+    const img = new FabricImage(img1);
 
     beforeEach(() => {
       graphics.setCanvasImage('', null);
@@ -222,7 +224,7 @@ describe('commandFactory', () => {
     });
 
     it('should not include cropzone after running the LOAD_IMAGE command', async () => {
-      const objCropzone = new fabric.Object({ type: 'cropzone' });
+      const objCropzone = new Cropzone(canvas, {}, {});
 
       await invoker.execute(commands.ADD_OBJECT, graphics, objCropzone);
       await invoker.execute(commands.LOAD_IMAGE, graphics, 'image', img);
@@ -234,7 +236,7 @@ describe('commandFactory', () => {
     });
 
     it('should be true after LOAD_IMAGE command.', async () => {
-      const objCircle = new fabric.Object({ type: 'circle', evented: false });
+      const objCircle = new Circle({ evented: false });
 
       await invoker.execute(commands.ADD_OBJECT, graphics, objCircle);
       await invoker.execute(commands.LOAD_IMAGE, graphics, 'image', img);
@@ -254,7 +256,7 @@ describe('commandFactory', () => {
     });
 
     it('should restore to prev image', async () => {
-      const newImg = new fabric.Image(img2);
+      const newImg = new FabricImage(img2);
 
       await invoker.execute(commands.LOAD_IMAGE, graphics, 'image', img);
       await invoker.execute(commands.LOAD_IMAGE, graphics, 'newImage', newImg);
@@ -415,7 +417,7 @@ describe('commandFactory', () => {
 
     beforeEach(() => {
       canvasContext = canvas;
-      objects = [new fabric.Rect(), new fabric.Rect(), new fabric.Rect()];
+      objects = [new Rect(), new Rect(), new Rect()];
     });
 
     it('should clear all objects', async () => {
@@ -445,17 +447,14 @@ describe('commandFactory', () => {
   });
 
   describe('removeCommand', () => {
-    let object, object2, group;
+    let object, object2;
 
     beforeEach(() => {
-      object = new fabric.Rect({ left: 10, top: 10 });
-      object2 = new fabric.Rect({ left: 5, top: 20 });
-      group = new fabric.Group();
+      object = new Rect({ left: 10, top: 10 });
+      object2 = new Rect({ left: 5, top: 20 });
 
       graphics.add(object);
       graphics.add(object2);
-      graphics.add(group);
-      group.add(object, object2);
     });
 
     it('should remove an object', async () => {
@@ -467,9 +466,14 @@ describe('commandFactory', () => {
     });
 
     it('should remove objects in group', async () => {
-      canvas.setActiveObject(group);
+      const activeSelection = graphics.getActiveSelectionFromObjects(canvas.getObjects());
+      graphics.setActiveObject(activeSelection);
 
-      await invoker.execute(commands.REMOVE_OBJECT, graphics, stamp(group));
+      await invoker.execute(
+        commands.REMOVE_OBJECT,
+        graphics,
+        graphics.getActiveObjectIdForRemove()
+      );
 
       expect(canvas.contains(object)).toBe(false);
       expect(canvas.contains(object2)).toBe(false);
@@ -485,9 +489,14 @@ describe('commandFactory', () => {
     });
 
     it('should restore the removed objects in group', async () => {
-      canvas.setActiveObject(group);
+      const activeSelection = graphics.getActiveSelectionFromObjects(canvas.getObjects());
+      graphics.setActiveObject(activeSelection);
 
-      await invoker.execute(commands.REMOVE_OBJECT, graphics, stamp(group));
+      await invoker.execute(
+        commands.REMOVE_OBJECT,
+        graphics,
+        graphics.getActiveObjectIdForRemove()
+      );
       await invoker.undo();
 
       expect(canvas.contains(object)).toBe(true);

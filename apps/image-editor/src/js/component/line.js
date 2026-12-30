@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { Color } from 'fabric';
 import extend from 'tui-code-snippet/object/extend';
 import Component from '@/interface/component';
 import ArrowLine from '@/extension/arrowLine';
@@ -27,7 +27,7 @@ class Line extends Component {
      * @type {fabric.Color}
      * @private
      */
-    this._oColor = new fabric.Color('rgba(0, 0, 0, 0.5)');
+    this._oColor = new Color('rgba(0, 0, 0, 0.5)');
 
     /**
      * Listeners
@@ -91,7 +91,7 @@ class Line extends Component {
     this._width = setting.width || this._width;
 
     if (setting.color) {
-      this._oColor = new fabric.Color(setting.color);
+      this._oColor = new Color(setting.color);
     }
     brush.width = this._width;
     brush.color = this._oColor.toRgba();
@@ -122,7 +122,7 @@ class Line extends Component {
    */
   _onFabricMouseDown(fEvent) {
     const canvas = this.getCanvas();
-    const { x, y } = canvas.getPointer(fEvent.e);
+    const { x, y } = canvas.getScenePoint(fEvent.e);
     const points = [x, y, x, y];
 
     this._line = new ArrowLine(points, {
@@ -151,7 +151,7 @@ class Line extends Component {
    */
   _onFabricMouseMove(fEvent) {
     const canvas = this.getCanvas();
-    const pointer = canvas.getPointer(fEvent.e);
+    const pointer = canvas.getScenePoint(fEvent.e);
 
     this._line.set({
       x2: pointer.x,

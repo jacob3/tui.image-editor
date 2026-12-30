@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { Color } from 'fabric';
 import Component from '@/interface/component';
 import { componentNames } from '@/consts';
 
@@ -23,7 +23,7 @@ class FreeDrawing extends Component {
      * fabric.Color instance for brush color
      * @type {fabric.Color}
      */
-    this.oColor = new fabric.Color('rgba(0, 0, 0, 0.5)');
+    this.oColor = new Color('rgba(0, 0, 0, 0.5)');
   }
 
   /**
@@ -47,7 +47,7 @@ class FreeDrawing extends Component {
     setting = setting || {};
     this.width = setting.width || this.width;
     if (setting.color) {
-      this.oColor = new fabric.Color(setting.color);
+      this.oColor = new Color(setting.color);
     }
     brush.width = this.width;
     brush.color = this.oColor.toRgba();

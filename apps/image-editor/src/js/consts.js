@@ -92,6 +92,15 @@ export const SHAPE_DEFAULT_OPTIONS = {
 };
 
 /**
+ * Origin of objects that are positioned by their left top corner, fabric uses the center by default
+ * @type {Object.<string, string>}
+ */
+export const LEFT_TOP_ORIGIN = {
+  originX: 'left',
+  originY: 'top',
+};
+
+/**
  * Cropzone default option
  * @type {Object}
  */

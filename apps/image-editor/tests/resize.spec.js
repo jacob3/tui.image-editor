@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { FabricImage } from 'fabric';
 import Graphics from '@/graphics';
 import Resize from '@/component/resize';
 
@@ -11,7 +11,7 @@ describe('Resize', () => {
   });
 
   beforeEach(() => {
-    mockImage = new fabric.Image(null, { width: 100, height: 100 });
+    mockImage = new FabricImage(null, { width: 100, height: 100 });
     graphics.setCanvasImage('mockImage', mockImage);
   });
 

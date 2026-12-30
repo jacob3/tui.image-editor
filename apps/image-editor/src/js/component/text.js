@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { IText } from 'fabric';
 import extend from 'tui-code-snippet/object/extend';
 import isExisty from 'tui-code-snippet/type/isExisty';
 import forEach from 'tui-code-snippet/collection/forEach';
@@ -15,7 +15,7 @@ const resetStyles = {
   fill: '#000000',
   fontStyle: 'normal',
   fontWeight: 'normal',
-  textAlign: 'tie-text-align-left',
+  textAlign: 'left',
   underline: false,
 };
 const DBCLICK_TIME = 500;
@@ -165,7 +165,7 @@ class Text extends Component {
       [originX, originY] = ['left', 'top'];
     }
 
-    const { x: left, y: top } = text.getPointByOrigin(originX, originY);
+    const { x: left, y: top } = text.getPositionByOrigin(originX, originY);
     text.set({
       left,
       top,
@@ -207,7 +207,7 @@ class Text extends Component {
         options.autofocus = true;
       }
 
-      newText = new fabric.IText(text, styles);
+      newText = new IText(text, styles);
       selectionStyle = extend({}, selectionStyle, {
         originX: 'left',
         originY: 'top',
@@ -448,9 +448,12 @@ class Text extends Component {
   _onFabricScaling(fEvent) {
     const obj = fEvent.target;
 
-    obj.fontSize = obj.fontSize * obj.scaleY;
-    obj.scaleX = 1;
-    obj.scaleY = 1;
+    // The dimensions are only measured again when the font size is changed with the setter
+    obj.set({
+      fontSize: obj.fontSize * obj.scaleY,
+      scaleX: 1,
+      scaleY: 1,
+    });
   }
 
   /**
@@ -469,10 +472,11 @@ class Text extends Component {
    */
   _onFabricSelectClear(fEvent) {
     const obj = this.getSelectedObj();
+    const [deselectedObj] = fEvent.deselected;
 
     this.isPrevEditing = true;
 
-    this.setSelectedInfo(fEvent.target, false);
+    this.setSelectedInfo(deselectedObj, false);
 
     if (obj) {
       // obj is empty object at initial time, will be set fabric object
@@ -521,7 +525,7 @@ class Text extends Component {
   _fireAddText(fEvent) {
     const obj = fEvent.target;
     const e = fEvent.e || {};
-    const originPointer = this.getCanvas().getPointer(e);
+    const originPointer = this.getCanvas().getScenePoint(e);
 
     if (!obj) {
       this.fire(events.ADD_TEXT, {

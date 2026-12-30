@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { FabricImage } from 'fabric';
 import Graphics from '@/graphics';
 import Flip from '@/component/flip';
 
@@ -11,7 +11,7 @@ describe('Flip', () => {
   });
 
   beforeEach(() => {
-    mockImage = new fabric.Image();
+    mockImage = new FabricImage();
     graphics.setCanvasImage('mockImage', mockImage);
   });
 

@@ -10,7 +10,6 @@
 ```html
 <script src="libs/code-snippet.min.js"></script>
 <script src="libs/jquery.min.js"></script>
-<script src="libs/fabric.min.js"></script>
 <script src="js/image-editor.js"></script>
 ```
 

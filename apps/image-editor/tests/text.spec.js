@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { FabricImage, FabricText, IText } from 'fabric';
 import Graphics from '@/graphics';
 import Text from '@/component/text';
 
@@ -12,7 +12,7 @@ describe('Text', () => {
   });
 
   beforeEach(() => {
-    mockImage = new fabric.Image();
+    mockImage = new FabricImage();
     graphics.setCanvasImage('mockImage', mockImage);
   });
 
@@ -61,7 +61,7 @@ describe('Text', () => {
   it('should maintain consistent left and top positions after entering and exiting drawing mode', () => {
     const left = 10;
     const top = 20;
-    const newText = new fabric.IText('testString', {
+    const newText = new IText('testString', {
       left,
       top,
       width: 30,
@@ -116,7 +116,7 @@ describe('Text', () => {
   });
 
   it('should change size of selected text object', () => {
-    const obj = new fabric.Text('test');
+    const obj = new FabricText('test');
     const scale = 10;
     const { fontSize } = obj;
 

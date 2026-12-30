@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { Canvas, config, FabricImage, FabricObject, PencilBrush, StaticCanvas } from 'fabric';
 import extend from 'tui-code-snippet/object/extend';
 import isArray from 'tui-code-snippet/type/isArray';
 import isString from 'tui-code-snippet/type/isString';
@@ -34,9 +34,12 @@ import {
   eventNames as events,
   drawingModes,
   fObjectOptions,
+  LEFT_TOP_ORIGIN,
 } from '@/consts';
 import Resize from '@/component/resize';
 import ResizeDrawingMode from '@/drawingMode/resize';
+import ActiveSelection from '@/extension/activeSelection';
+import ObjectGroup from '@/helper/objectGroup';
 
 const DEFAULT_CSS_MAX_WIDTH = 1000;
 const DEFAULT_CSS_MAX_HEIGHT = 800;
@@ -151,7 +154,7 @@ class Graphics {
       onSelectionCreated: this._onSelectionCreated.bind(this),
     };
 
-    this._setObjectCachingToFalse();
+    this._setFabricDefaults();
     this._setCanvasElement(element);
     this._createDrawingModeInstances();
     this._createComponents();
@@ -285,11 +288,10 @@ class Graphics {
     const objects = [];
     const canvas = this._canvas;
     const target = this.getObject(id);
-    const isValidGroup = target && target.isType('group') && !target.isEmpty();
 
-    if (isValidGroup) {
+    if (target instanceof ObjectGroup) {
       canvas.discardActiveObject(); // restore states for each objects
-      target.forEachObject((obj) => {
+      target.getObjects().forEach((obj) => {
         objects.push(obj);
         canvas.remove(obj);
       });
@@ -333,16 +335,10 @@ class Graphics {
    */
   getActiveObjectIdForRemove() {
     const activeObject = this.getActiveObject();
-    const { type, left, top } = activeObject;
-    const isSelection = type === 'activeSelection';
+    const isSelection = activeObject.type === 'activeSelection';
 
     if (isSelection) {
-      const group = new fabric.Group([...activeObject.getObjects()], {
-        left,
-        top,
-      });
-
-      return this._addFabricObject(group);
+      return this._addFabricObject(new ObjectGroup(activeObject.getObjects()));
     }
 
     return this.getObjectId(activeObject);
@@ -376,7 +372,7 @@ class Graphics {
   getActiveSelectionFromObjects(objects) {
     const canvas = this.getCanvas();
 
-    return new fabric.ActiveSelection(objects, { canvas });
+    return new ActiveSelection(objects, { canvas });
   }
 
   /**
@@ -576,7 +572,8 @@ class Graphics {
    * Adjust canvas dimension with scaling image
    */
   adjustCanvasDimension() {
-    this.adjustCanvasDimensionBase(this.canvasImage.scale(1));
+    this.canvasImage.scale(1);
+    this.adjustCanvasDimensionBase(this.canvasImage);
   }
 
   adjustCanvasDimensionBase(canvasImage = null) {
@@ -607,7 +604,17 @@ class Graphics {
    * @param {Object} dimension - Canvas css dimension
    */
   setCanvasCssDimension(dimension) {
-    this._canvas.setDimensions(dimension, cssOnly);
+    const { width, height, ...styles } = dimension;
+    const { lowerCanvasEl, upperCanvasEl, wrapperEl } = this._canvas;
+
+    this._canvas.setDimensions({ width, height }, cssOnly);
+
+    // Fabric only applies the width and height
+    [lowerCanvasEl, upperCanvasEl, wrapperEl].forEach((element) => {
+      forEachOwnProperties(styles, (value, name) => {
+        element.style.setProperty(name, value);
+      });
+    });
   }
 
   /**
@@ -632,7 +639,8 @@ class Graphics {
       return;
     }
 
-    canvasImage.set(setting).setCoords();
+    canvasImage.set(setting);
+    canvasImage.setCoords();
     if (withRendering) {
       this._canvas.renderAll();
     }
@@ -676,19 +684,10 @@ class Graphics {
    * @returns {Promise}
    */
   addImageObject(imgUrl) {
-    const callback = this._callbackAfterLoadingImageObject.bind(this);
+    return FabricImage.fromURL(imgUrl, { crossOrigin: 'anonymous' }).then((image) => {
+      this._callbackAfterLoadingImageObject(image);
 
-    return new Promise((resolve) => {
-      fabric.Image.fromURL(
-        imgUrl,
-        (image) => {
-          callback(image);
-          resolve(this.createObjectProperties(image));
-        },
-        {
-          crossOrigin: 'Anonymous',
-        }
-      );
+      return this.createObjectProperties(image);
     });
   }
 
@@ -697,7 +696,9 @@ class Graphics {
    * @returns {Object} {left, top}
    */
   getCenter() {
-    return this._canvas.getCenter();
+    const { x: left, y: top } = this._canvas.getCenterPoint();
+
+    return { left, top };
   }
 
   /**
@@ -874,7 +875,7 @@ class Graphics {
       return null;
     }
 
-    return targetObj.getPointByOrigin(originX, originY);
+    return targetObj.getPositionByOrigin(originX, originY);
   }
 
   /**
@@ -894,8 +895,8 @@ class Graphics {
       return false;
     }
 
-    const targetOrigin = targetObj.getPointByOrigin(originX, originY);
-    const centerOrigin = targetObj.getPointByOrigin('center', 'center');
+    const targetOrigin = targetObj.getPositionByOrigin(originX, originY);
+    const centerOrigin = targetObj.getPositionByOrigin('center', 'center');
     const diffX = centerOrigin.x - targetOrigin.x;
     const diffY = centerOrigin.y - targetOrigin.y;
 
@@ -927,7 +928,7 @@ class Graphics {
    * @returns {Object} {{width: number, height: number}} image size
    */
   createStaticCanvas() {
-    const staticCanvas = new fabric.StaticCanvas();
+    const staticCanvas = new StaticCanvas();
 
     staticCanvas.set({
       enableRetinaScaling: false,
@@ -947,12 +948,16 @@ class Graphics {
   }
 
   /**
-   * Set object caching to false. This brought many bugs when draw Shape & cropzone
+   * Set the fabric defaults that the editor relies on
+   *  - Object caching brought many bugs when draw Shape & cropzone
+   *  - Objects are positioned by their left top corner, also in the public API and events
+   *  - Custom filters are only implemented for the 2d canvas
    * @see http://fabricjs.com/fabric-object-caching
    * @private
    */
-  _setObjectCachingToFalse() {
-    fabric.Object.prototype.objectCaching = false;
+  _setFabricDefaults() {
+    Object.assign(FabricObject.ownDefaults, { objectCaching: false, ...LEFT_TOP_ORIGIN });
+    config.configure({ enableGLFiltering: false });
   }
 
   /**
@@ -975,10 +980,21 @@ class Graphics {
       selectedElement.appendChild(canvasElement);
     }
 
-    this._canvas = new fabric.Canvas(canvasElement, {
+    this._canvas = new Canvas(canvasElement, {
       containerClass: 'tui-image-editor-canvas-container',
       enableRetinaScaling: false,
+      preserveObjectStacking: false,
+      fireRightClick: false,
+      fireMiddleClick: false,
+      stopContextMenu: false,
     });
+    this._canvas.freeDrawingBrush = new PencilBrush(this._canvas);
+
+    // Fabric only takes the upper canvas out of the flow, the grid of the UI has to overlap both
+    const { style } = this._canvas.lowerCanvasEl;
+    style.position = 'absolute';
+    style.left = '0px';
+    style.top = '0px';
   }
 
   /**
@@ -1075,10 +1091,10 @@ class Graphics {
     obj.set({
       left: centerPos.x,
       top: centerPos.y,
-      crossOrigin: 'Anonymous',
     });
 
-    this.getCanvas().add(obj).setActiveObject(obj);
+    this.getCanvas().add(obj);
+    this.getCanvas().setActiveObject(obj);
   }
 
   /**
@@ -1109,7 +1125,7 @@ class Graphics {
    */
   _onMouseDown(fEvent) {
     const { e: event, target } = fEvent;
-    const originPointer = this._canvas.getPointer(event);
+    const originPointer = this._canvas.getScenePoint(event);
 
     if (target) {
       const { type } = target;
@@ -1479,15 +1495,13 @@ class Graphics {
    * @private
    */
   _copyFabricObject(targetObject) {
-    return new Promise((resolve) => {
-      targetObject.clone((cloned) => {
-        const shapeComp = this.getComponent(components.SHAPE);
-        if (isShape(cloned)) {
-          shapeComp.processForCopiedObject(cloned, targetObject);
-        }
+    return targetObject.clone().then((cloned) => {
+      const shapeComp = this.getComponent(components.SHAPE);
+      if (isShape(cloned)) {
+        shapeComp.processForCopiedObject(cloned, targetObject);
+      }
 
-        resolve(cloned);
-      });
+      return cloned;
     });
   }
 

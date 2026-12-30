@@ -1,10 +1,8 @@
+import { FabricImage } from 'fabric';
 import Component from '@/interface/component';
 import { componentNames, rejectMessages } from '@/consts';
 
-const imageOption = {
-  padding: 0,
-  crossOrigin: 'Anonymous',
-};
+const IMAGE_CROSS_ORIGIN = 'anonymous';
 
 /**
  * ImageLoader components
@@ -61,23 +59,32 @@ class ImageLoader extends Component {
       return Promise.reject(rejectMessages.loadImage);
     }
 
-    return new Promise((resolve, reject) => {
+    return this._loadFabricImage(img).then((oImage) => {
+      if (!oImage || !oImage.getElement()) {
+        return Promise.reject(rejectMessages.loadingImageFailed);
+      }
+
       const canvas = this.getCanvas();
 
-      canvas.setBackgroundImage(
-        img,
-        () => {
-          const oImage = canvas.backgroundImage;
+      oImage.set({ canvas, padding: 0 });
+      canvas.backgroundImage = oImage;
 
-          if (oImage && oImage.getElement()) {
-            resolve(oImage);
-          } else {
-            reject(rejectMessages.loadingImageFailed);
-          }
-        },
-        imageOption
-      );
+      return oImage;
     });
+  }
+
+  /**
+   * Load a fabric image from its url, an image that is already loaded is used as is
+   * @param {fabric.Image|string} img - fabric.Image instance or URL of an image
+   * @returns {Promise.<fabric.Image>}
+   * @private
+   */
+  _loadFabricImage(img) {
+    if (typeof img !== 'string') {
+      return Promise.resolve(img);
+    }
+
+    return FabricImage.fromURL(img, { crossOrigin: IMAGE_CROSS_ORIGIN })['catch'](() => null);
   }
 }
 

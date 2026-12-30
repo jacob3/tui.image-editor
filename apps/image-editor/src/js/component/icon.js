@@ -1,7 +1,7 @@
-import { fabric } from 'fabric';
 import extend from 'tui-code-snippet/object/extend';
 import forEach from 'tui-code-snippet/collection/forEach';
 import Component from '@/interface/component';
+import IconPath from '@/extension/iconPath';
 import { eventNames as events, rejectMessages, componentNames, fObjectOptions } from '@/consts';
 
 const pathMap = {
@@ -118,7 +118,6 @@ class Icon extends Component {
       icon.set(
         extend(
           {
-            type: 'icon',
             fill: this._oColor,
           },
           selectionStyle,
@@ -127,7 +126,8 @@ class Icon extends Component {
         )
       );
 
-      canvas.add(icon).setActiveObject(icon);
+      canvas.add(icon);
+      canvas.setActiveObject(icon);
 
       resolve(this.graphics.createObjectProperties(icon));
     });
@@ -176,7 +176,7 @@ class Icon extends Component {
    * @returns {fabric.Path} Path object
    */
   _createIcon(path) {
-    return new fabric.Path(path);
+    return new IconPath(path);
   }
 
   /**
@@ -187,7 +187,7 @@ class Icon extends Component {
   _onFabricMouseDown(fEvent) {
     const canvas = this.getCanvas();
 
-    this._startPoint = canvas.getPointer(fEvent.e);
+    this._startPoint = canvas.getScenePoint(fEvent.e);
     const { x: left, y: top } = this._startPoint;
 
     this.add(this._type, {
@@ -212,7 +212,7 @@ class Icon extends Component {
     if (!this._icon) {
       return;
     }
-    const moveOriginPointer = canvas.getPointer(fEvent.e);
+    const moveOriginPointer = canvas.getScenePoint(fEvent.e);
 
     const scaleX = (moveOriginPointer.x - this._startPoint.x) / this._icon.width;
     const scaleY = (moveOriginPointer.y - this._startPoint.y) / this._icon.height;

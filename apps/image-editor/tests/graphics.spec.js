@@ -1,5 +1,6 @@
-import { fabric } from 'fabric';
+import { Canvas, FabricObject, Path, Triangle } from 'fabric';
 import Graphics from '@/graphics';
+import ArrowLine from '@/extension/arrowLine';
 import { stamp } from '@/util';
 import { drawingModes, componentNames as components } from '@/consts';
 
@@ -19,7 +20,7 @@ describe('Graphics', () => {
 
   it('should have several properties', () => {
     expect(canvas).not.toBeNull();
-    expect(canvas).toEqual(expect.any(fabric.Canvas));
+    expect(canvas).toEqual(expect.any(Canvas));
     expect(graphics.cssMaxWidth).toBe(900);
     expect(graphics.cssMaxHeight).toBe(700);
     expect(graphics.canvasImage).toBeNull();
@@ -28,8 +29,33 @@ describe('Graphics', () => {
     expect(graphics._componentMap).not.toBeNull();
   });
 
+  it('should apply the maximum css dimension to all canvas elements', () => {
+    graphics.setCssMaxDimension({ width: 300, height: 200 });
+    graphics.setCanvasCssDimension({
+      width: '100%',
+      height: '100%',
+      'max-width': '300px',
+      'max-height': '200px',
+    });
+
+    [canvas.lowerCanvasEl, canvas.upperCanvasEl, canvas.wrapperEl].forEach(({ style }) => {
+      expect(style.width).toBe('100%');
+      expect(style.maxWidth).toBe('300px');
+      expect(style.maxHeight).toBe('200px');
+    });
+  });
+
+  it('should position the canvas elements on top of each other', () => {
+    expect(canvas.lowerCanvasEl.style.position).toBe('absolute');
+    expect(canvas.upperCanvasEl.style.position).toBe('absolute');
+  });
+
+  it('should position objects by their left top corner by default', () => {
+    expect(new Triangle()).toMatchObject({ originX: 'left', originY: 'top' });
+  });
+
   it('should be changed after the path has been drawn', () => {
-    const pathObj = new fabric.Path('M 0 0 L 100 0 L 100 100 L 0 100 z');
+    const pathObj = new Path('M 0 0 L 100 0 L 100 100 L 0 100 z');
     const { x, y } = pathObj.getCenterPoint();
 
     graphics._onPathCreated({ path: pathObj });
@@ -60,18 +86,19 @@ describe('Graphics', () => {
   });
 
   it('should deactivate all objects', () => {
-    const triangle = new fabric.Triangle({ width: 20, height: 30 });
+    const triangle = new Triangle({ width: 20, height: 30 });
 
-    canvas.add(triangle).setActiveObject(triangle);
+    canvas.add(triangle);
+    canvas.setActiveObject(triangle);
     expect(canvas.getActiveObject()).not.toBeNull();
 
     graphics.deactivateAll();
-    expect(canvas.getActiveObject()).toBeNull();
+    expect(canvas.getActiveObject()).toBeUndefined();
   });
 
   it('should render objects', () => {
     let beforeRender = false;
-    const triangle = new fabric.Triangle({ width: 20, height: 30 });
+    const triangle = new Triangle({ width: 20, height: 30 });
 
     canvas.add(triangle);
     canvas.on('before:render', () => {
@@ -82,7 +109,7 @@ describe('Graphics', () => {
   });
 
   it('should remove a object or group by id', () => {
-    const triangle = new fabric.Triangle({ width: 20, height: 30 });
+    const triangle = new Triangle({ width: 20, height: 30 });
 
     graphics.add(triangle);
     const objectId = stamp(triangle);
@@ -175,8 +202,8 @@ describe('Graphics', () => {
     let targetObject1, targetObject2;
 
     beforeEach(() => {
-      targetObject1 = new fabric.Object({});
-      targetObject2 = new fabric.Object({});
+      targetObject1 = new FabricObject({});
+      targetObject2 = new FabricObject({});
 
       canvas.add(targetObject1);
       canvas.add(targetObject2);
@@ -190,6 +217,20 @@ describe('Graphics', () => {
       await graphics.pasteObject();
 
       expect(canvas.getObjects()).toHaveLength(4);
+    });
+
+    it('should keep the arrow type of a line', async () => {
+      const line = new ArrowLine([0, 0, 10, 10], { arrowType: { tail: 'chevron' } });
+      canvas.add(line);
+      graphics.setActiveObject(line);
+      graphics.resetTargetObjectForCopyPaste();
+
+      await graphics.pasteObject();
+
+      const pastedLine = canvas.getObjects().pop();
+      expect(pastedLine).not.toBe(line);
+      expect(pastedLine).toBeInstanceOf(ArrowLine);
+      expect(pastedLine.arrowType).toEqual({ tail: 'chevron' });
     });
 
     it('should be duplicated', async () => {

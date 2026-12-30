@@ -52,13 +52,9 @@
     "apps/*"
   ],
   "overrides": {
-    "fabric": "^5.5.2",
-    "canvas": "^3.2.0",
+    "tui-image-editor": "file:apps/image-editor",
     "@vue/component-compiler-utils": {
       "postcss": "^8.5.32"
-    },
-    "jest-environment-jsdom": {
-      "parse5": "^8.1.1"
     },
     "test-exclude": "^8.0.0",
     "glob@^13.0.0": "^14.0.9",
@@ -67,6 +63,7 @@
       "css-select": "^7.0.0",
       "css-what": "^8.1.0",
       "domutils": "^4.1.2"
-    }
+    },
+    "parse5@^7.0.0": "^8.1.1"
   }
 }

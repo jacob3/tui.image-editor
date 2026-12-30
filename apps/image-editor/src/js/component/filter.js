@@ -1,7 +1,7 @@
 import isUndefined from 'tui-code-snippet/type/isUndefined';
 import extend from 'tui-code-snippet/object/extend';
 import forEach from 'tui-code-snippet/collection/forEach';
-import { fabric } from 'fabric';
+import { filters as fabricFilters } from 'fabric';
 import Component from '@/interface/component';
 import { rejectMessages, componentNames } from '@/consts';
 import Mask from '@/extension/mask';
@@ -9,12 +9,13 @@ import Sharpen from '@/extension/sharpen';
 import Emboss from '@/extension/emboss';
 import ColorFilter from '@/extension/colorFilter';
 
-const { filters } = fabric.Image;
-
-filters.Mask = Mask;
-filters.Sharpen = Sharpen;
-filters.Emboss = Emboss;
-filters.ColorFilter = ColorFilter;
+const imageFilters = {
+  ...fabricFilters,
+  Mask,
+  Sharpen,
+  Emboss,
+  ColorFilter,
+};
 
 /**
  * Filter
@@ -120,7 +121,8 @@ class Filter extends Component {
    */
   _changeFilterValues(imgFilter, options) {
     forEach(options, (value, key) => {
-      if (!isUndefined(imgFilter[key])) {
+      // The type of a filter is read-only
+      if (key !== 'type' && !isUndefined(imgFilter[key])) {
         imgFilter[key] = value;
       }
     });
@@ -139,10 +141,8 @@ class Filter extends Component {
    */
   _apply(sourceImg, callback) {
     sourceImg.filters.push();
-    const result = sourceImg.applyFilters();
-    if (result) {
-      callback();
-    }
+    sourceImg.applyFilters();
+    callback();
   }
 
   /**
@@ -166,7 +166,7 @@ class Filter extends Component {
     let filterObj;
     // capitalize first letter for matching with fabric image filter name
     const fabricType = this._getFabricFilterType(type);
-    const ImageFilter = fabric.Image.filters[fabricType];
+    const ImageFilter = imageFilters[fabricType];
     if (ImageFilter) {
       filterObj = new ImageFilter(options);
       filterObj.options = options;

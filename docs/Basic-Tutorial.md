@@ -9,7 +9,6 @@ Load first the dependencies, and then load `image-editor.js` or `image-editor.mi
 ```html
 <script src="libs/code-snippet.min.js"></script>
 <script src="libs/jquery.min.js"></script>
-<script src="libs/fabric.min.js"></script>
 <script src="js/image-editor.js"></script>
 ```
 

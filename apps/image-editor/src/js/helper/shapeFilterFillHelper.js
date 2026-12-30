@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { FabricImage, filters, Pattern } from 'fabric';
 import forEach from 'tui-code-snippet/collection/forEach';
 import extend from 'tui-code-snippet/object/extend';
 import resizeHelper from '@/helper/shapeResizeHelper';
@@ -90,7 +90,7 @@ export function rePositionFilterTypeFillImage(shapeObj) {
  */
 export function makeFilterOptionFromFabricImage(imageObject) {
   return imageObject.filters.map((filter) => {
-    const [key] = Object.keys(filter);
+    const key = Object.keys(FILTER_NAME_VALUE_MAP).find((optionName) => optionName in filter);
 
     return {
       [FILTER_NAME_VALUE_MAP[key]]: filter[key],
@@ -273,7 +273,7 @@ export function makeFillPatternForFilter(canvasImage, filterOption, patternSourc
   patternSourceCanvas.add(fillImage);
 
   const fabricProperty = {
-    fill: new fabric.Pattern({
+    fill: new Pattern({
       source: patternSourceCanvas.getElement(),
       repeat: 'no-repeat',
     }),
@@ -503,10 +503,10 @@ function isReverseTopPositionForFlip(startPointIndex, flipX, flipY) {
  */
 function getShapeEdgePoint(shapeObj) {
   return [
-    shapeObj.getPointByOrigin('left', 'top'),
-    shapeObj.getPointByOrigin('right', 'top'),
-    shapeObj.getPointByOrigin('left', 'bottom'),
-    shapeObj.getPointByOrigin('right', 'bottom'),
+    shapeObj.getPositionByOrigin('left', 'top'),
+    shapeObj.getPositionByOrigin('right', 'top'),
+    shapeObj.getPositionByOrigin('left', 'bottom'),
+    shapeObj.getPositionByOrigin('right', 'bottom'),
   ];
 }
 
@@ -543,11 +543,11 @@ function getRotatedDimension(shapeObj) {
  * @private
  */
 function makeFillImage(copiedCanvasElement, currentCanvasImageAngle, filterOption) {
-  const fillImage = new fabric.Image(copiedCanvasElement);
+  const fillImage = new FabricImage(copiedCanvasElement);
 
   forEach(extend({}, ...filterOption), (value, key) => {
     const fabricFilterClassName = capitalizeString(key);
-    const filter = new fabric.Image.filters[fabricFilterClassName]({
+    const filter = new filters[fabricFilterClassName]({
       [FILTER_OPTION_MAP[key]]: value,
     });
     fillImage.filters.push(filter);

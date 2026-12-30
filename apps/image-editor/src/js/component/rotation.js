@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { util } from 'fabric';
 import Component from '@/interface/component';
 import { componentNames } from '@/consts';
 
@@ -39,7 +39,8 @@ class Rotation extends Component {
 
     const canvasImage = this.getCanvasImage();
     const oldImageCenter = canvasImage.getCenterPoint();
-    canvasImage.set({ angle }).setCoords();
+    canvasImage.set({ angle });
+    canvasImage.setCoords();
     this.adjustCanvasDimension();
     const newImageCenter = canvasImage.getCenterPoint();
     this._rotateForEachObject(oldImageCenter, newImageCenter, angle - oldAngle);
@@ -63,8 +64,8 @@ class Rotation extends Component {
 
     canvas.forEachObject((obj) => {
       const objCenter = obj.getCenterPoint();
-      const radian = fabric.util.degreesToRadians(angleDiff);
-      const newObjCenter = fabric.util.rotatePoint(objCenter, oldImageCenter, radian);
+      const radian = util.degreesToRadians(angleDiff);
+      const newObjCenter = objCenter.rotate(radian, oldImageCenter);
 
       obj.set({
         left: newObjCenter.x - centerDiff.x,

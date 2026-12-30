@@ -1,29 +1,26 @@
-import { fabric } from 'fabric';
+import { filters } from 'fabric';
+
+const { Convolute } = filters;
 
 /**
  * Blur object
  * @class Blur
- * @extends {fabric.Image.filters.Convolute}
+ * @extends {fabric.filters.Convolute}
  * @ignore
  */
-const Blur = fabric.util.createClass(
-  fabric.Image.filters.Convolute,
-  /** @lends Convolute.prototype */ {
-    /**
-     * Filter type
-     * @param {String} type
-     * @default
-     */
-    type: 'Blur',
+export default class Blur extends Convolute {
+  /**
+   * Filter type
+   * @type {string}
+   */
+  static type = 'Blur';
 
-    /**
-     * constructor
-     * @override
-     */
-    initialize() {
-      this.matrix = [1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9];
-    },
-  }
-);
-
-export default Blur;
+  /**
+   * Filter defaults
+   * @type {Object}
+   */
+  static defaults = {
+    ...Convolute.defaults,
+    matrix: [1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9],
+  };
+}

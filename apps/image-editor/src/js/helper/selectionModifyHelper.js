@@ -1,5 +1,31 @@
-import { fabric } from 'fabric';
-import extend from 'tui-code-snippet/object/extend';
+import { util } from 'fabric';
+import { getProperties } from '@/util';
+
+/**
+ * Properties that describe the transformation of an object
+ * @type {Array.<string>}
+ * @private
+ */
+const TRANSFORM_PROPS = [
+  'width',
+  'height',
+  'top',
+  'left',
+  'angle',
+  'scaleX',
+  'scaleY',
+  'skewX',
+  'skewY',
+  'flipX',
+  'flipY',
+];
+
+/**
+ * Properties that the user can change by interacting with a single object
+ * @type {Array.<string>}
+ * @private
+ */
+const MODIFIABLE_PROPS = [...TRANSFORM_PROPS, 'originX', 'originY', 'rx', 'ry', 'text', 'fontSize'];
 
 /**
  * Cached selection's info
@@ -38,20 +64,12 @@ export function makeSelectionUndoData(obj, undoDatumMaker) {
 
   if (obj.type === 'activeSelection') {
     undoData = obj.getObjects().map((item) => {
-      const { angle, left, top, scaleX, scaleY, width, height } = item;
+      const transform = getProperties(item, TRANSFORM_PROPS);
 
-      fabric.util.addTransformToObject(item, obj.calcTransformMatrix());
+      util.addTransformToObject(item, obj.calcTransformMatrix());
       const result = undoDatumMaker(item);
 
-      item.set({
-        angle,
-        left,
-        top,
-        width,
-        height,
-        scaleX,
-        scaleY,
-      });
+      item.set(transform);
 
       return result;
     });
@@ -71,16 +89,21 @@ export function makeSelectionUndoData(obj, undoDatumMaker) {
  * @private
  */
 export function makeSelectionUndoDatum(id, obj, isSelection) {
-  return isSelection
-    ? {
-        id,
-        width: obj.width,
-        height: obj.height,
-        top: obj.top,
-        left: obj.left,
-        angle: obj.angle,
-        scaleX: obj.scaleX,
-        scaleY: obj.scaleY,
-      }
-    : extend({ id }, obj);
+  const props = isSelection ? TRANSFORM_PROPS : MODIFIABLE_PROPS.filter((prop) => prop in obj);
+
+  return { id, ...getProperties(obj, props) };
+}
+
+/**
+ * Move the transformation of a selection to the selected objects.
+ * The objects look the same afterwards and the selection has a neutral scale and angle.
+ * @param {fabric.ActiveSelection} selection - selection object
+ * @private
+ */
+export function resetSelectionTransform(selection) {
+  const objects = selection.removeAll();
+
+  util.resetObjectTransform(selection);
+  selection.add(...objects);
+  selection.setCoords();
 }

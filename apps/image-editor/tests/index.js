@@ -1,3 +1,3 @@
-import { fabric } from 'fabric';
+import { FabricObject } from 'fabric';
 
-fabric.Object.prototype.objectCaching = false;
+FabricObject.ownDefaults.objectCaching = false;

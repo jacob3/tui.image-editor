@@ -183,7 +183,7 @@ For more information on PR's steps, please see links in the Contributing section
 
 ## 🔩 Dependency
 
-- [fabric.js](https://github.com/fabricjs/fabric.js/releases) = 4.2.0
+- [fabric.js](https://github.com/fabricjs/fabric.js/releases) >= 7.4.0 (bundled)
 - [tui.code-snippet](https://github.com/nhn/tui.code-snippet/releases/tag/v1.5.0) >= 1.5.0
 - [tui.color-picker](https://github.com/nhn/tui.color-picker/releases/tag/v2.2.6) >= 2.2.6
 

@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { FabricImage } from 'fabric';
 import ImageEditor from '@/imageEditor';
 
 import '@/command/loadImage';
@@ -16,7 +16,7 @@ describe('UI', () => {
       },
     });
     actions = imageEditorMock.getActions();
-    mockImage = new fabric.Image();
+    mockImage = new FabricImage();
     imageEditorMock._graphics.setCanvasImage('mockImage', mockImage);
   });
 

@@ -1,4 +1,4 @@
-import { fabric } from 'fabric';
+import { FabricImage, FabricObject } from 'fabric';
 import Graphics from '@/graphics';
 import Icon from '@/component/icon';
 
@@ -12,7 +12,7 @@ describe('Icon', () => {
   });
 
   beforeEach(() => {
-    mockImage = new fabric.Image();
+    mockImage = new FabricImage();
     graphics.setCanvasImage('mockImage', mockImage);
   });
 
@@ -36,7 +36,7 @@ describe('Icon', () => {
     });
 
     it('should increase when dragging to the right-down from the starting point', () => {
-      jest.spyOn(canvas, 'getPointer').mockReturnValue({ x: 500, y: 500 });
+      jest.spyOn(canvas, 'getScenePoint').mockReturnValue({ x: 500, y: 500 });
 
       icon._onFabricMouseMove(fEvent);
 
@@ -44,7 +44,7 @@ describe('Icon', () => {
     });
 
     it('should increase when dragging to the left-up from the starting point', () => {
-      jest.spyOn(canvas, 'getPointer').mockReturnValue({ x: 100, y: 100 });
+      jest.spyOn(canvas, 'getScenePoint').mockReturnValue({ x: 100, y: 100 });
 
       icon._onFabricMouseMove(fEvent);
 
@@ -74,7 +74,7 @@ describe('Icon', () => {
   it('should create the arrow icon when parameter value is arrow', () => {
     const path = icon._pathMap.arrow;
 
-    const createIconSpy = jest.spyOn(icon, '_createIcon').mockReturnValue(new fabric.Object({}));
+    const createIconSpy = jest.spyOn(icon, '_createIcon').mockReturnValue(new FabricObject({}));
 
     icon.add('arrow');
 
@@ -84,7 +84,7 @@ describe('Icon', () => {
   it('should create the cancel icon when parameter value is cancel', () => {
     const path = icon._pathMap.cancel;
 
-    const createIconSpy = jest.spyOn(icon, '_createIcon').mockReturnValue(new fabric.Object({}));
+    const createIconSpy = jest.spyOn(icon, '_createIcon').mockReturnValue(new FabricObject({}));
 
     icon.add('cancel');
 
