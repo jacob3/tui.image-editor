@@ -9,18 +9,13 @@
 
 This is a fork of [TOAST UI Image Editor](https://github.com/nhn/tui.image-editor) by [NHN Cloud](https://github.com/nhn). It is published as [`@jacob3/tui-image-editor`](https://www.npmjs.com/package/@jacob3/tui-image-editor). See [Upgrading to v4](apps/image-editor/README.md#-upgrading-to-v4) when you come from version 3.
 
-## 📦 Packages
-
-- [image-editor](apps/image-editor) - Plain JavaScript component, published as `@jacob3/tui-image-editor`.
-- [vue-image-editor](apps/vue-image-editor) - Wrapper component for **Vue 3**, not published on npm.
-- [react-image-editor](apps/react-image-editor) - Wrapper component for **React**, not published on npm.
+It is made to be used in Angular applications, see [how to use it](apps/image-editor/README.md#-usage).
 
 ![6 -20-2018 17-45-54](https://user-images.githubusercontent.com/35218826/41647896-7b218ae0-74b2-11e8-90db-d7805cc23e8c.gif)
 
 ## 🚩 Table of Contents
 
 - [!Toast UI ImageEditor](#)
-  - [📦 Packages](#packages)
   - [🚩 Table of Contents](#-table-of-contents)
   - [🌏 Browser Support](#-browser-support)
   - [💪 Has full features that stick to the basic.](#-has-full-features-that-stick-to-the-basic)

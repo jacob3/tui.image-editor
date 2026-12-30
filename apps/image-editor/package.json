@@ -30,7 +30,6 @@
     "serve": "webpack serve",
     "doc:dev": "tuidoc --serv",
     "doc": "tuidoc",
-    "update:wrapper": "node scripts/updateWrapper.js",
     "publish:cdn": "node scripts/publishToCDN.js"
   },
   "homepage": "https://github.com/jacob3/tui.image-editor",
