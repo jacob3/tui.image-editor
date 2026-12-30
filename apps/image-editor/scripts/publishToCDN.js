@@ -1,7 +1,6 @@
 /* eslint-disable */
 const path = require('path');
 const fs = require('fs');
-const fetch = require('node-fetch');
 const pkg = require('../package.json');
 
 const LOCAL_DIST_PATH = path.join(__dirname, '../dist');
@@ -54,7 +53,7 @@ function publishToCdn(token, localPath, cdnPath) {
     const objectPath = `${cdnPath}/${fileName}`;
 
     if (fileName.match(/.(js|css|svg)$/)) {
-      const readStream = fs.createReadStream(`${localPath}/${fileName}`);
+      const content = fs.readFileSync(`${localPath}/${fileName}`);
       const contentType = /css$/.test(fileName)
         ? 'text/css'
         : /js$/.test(fileName)
@@ -67,7 +66,7 @@ function publishToCdn(token, localPath, cdnPath) {
           'Content-Type': contentType,
           'X-Auth-Token': token,
         },
-        body: readStream,
+        body: content,
       });
     } else {
       publishToCdn(token, `${localPath}/${fileName}`, objectPath);

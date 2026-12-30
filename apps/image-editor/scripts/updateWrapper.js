@@ -11,13 +11,14 @@ const reactPackage = require(REACT_PACKAGE_JSON_PATH);
 const vuePackage = require(VUE_PACKAGE_JSON_PATH);
 
 const version = corePackage.version;
+const coreDependency = `npm:${corePackage.name}@^${version}`;
 
 reactPackage.version = version;
-reactPackage.dependencies['tui-image-editor'] = `^${version}`;
+reactPackage.dependencies['tui-image-editor'] = coreDependency;
 
 fs.writeFileSync(REACT_PACKAGE_JSON_PATH, `${JSON.stringify(reactPackage, null, 2)}\n`);
 
 vuePackage.version = version;
-vuePackage.dependencies['tui-image-editor'] = `^${version}`;
+vuePackage.dependencies['tui-image-editor'] = coreDependency;
 
 fs.writeFileSync(VUE_PACKAGE_JSON_PATH, `${JSON.stringify(vuePackage, null, 2)}\n`);

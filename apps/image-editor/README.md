@@ -43,9 +43,8 @@ However, we highly recommend using the package manager.
 
 ### Via Package Manager
 
-You can find TOAST UI products via [npm](https://www.npmjs.com/) and [bower](https://bower.io/) package managers.
-Install by using the commands provided by each package manager.
-When using npm, be sure [Node.js](https://nodejs.org) is installed in the environment.
+You can find TOAST UI products via the [npm](https://www.npmjs.com/) package manager.
+Be sure [Node.js](https://nodejs.org) is installed in the environment.
 
 #### npm
 
@@ -59,13 +58,6 @@ $ npm install --save tui-image-editor@<version> # Specific version
 ##### 2. If the installation of the `fabric.js` dependency module does not go smoothly
 
 To solve the problem, you need to refer to [Some Steps](https://github.com/fabricjs/fabric.js#install-with-npm) to solve the problem.
-
-#### bower
-
-```sh
-$ bower install tui-image-editor # Latest version
-$ bower install tui-image-editor#<tag> # Specific version
-```
 
 ### Via Contents Delivery Network (CDN)
 
