@@ -1,14 +1,11 @@
 # Vue wrapper for TOAST UI Image Editor
 
-> This is a Vue 3 component wrapping [TOAST UI Image Editor](https://github.com/nhn/tui.image-editor).
-
-[![npm version](https://img.shields.io/npm/v/@toast-ui/vue-image-editor.svg)](https://www.npmjs.com/package/@toast-ui/vue-image-editor)
+> This is a Vue 3 component wrapping [TOAST UI Image Editor](https://github.com/jacob3/tui.image-editor).
 
 ## 🚩 Table of Contents
 
 - [Collect statistics on the use of open source](#collect-statistics-on-the-use-of-open-source)
 - [Install](#-install)
-  - [Using npm](#using-npm)
 - [Usage](#-usage)
   - [Load](#load)
   - [Implement](#implement)
@@ -37,21 +34,18 @@ tui.usageStatistics = false;
 
 ## 💾 Install
 
-### Using npm
+This wrapper is not published on npm. The `@toast-ui/vue-image-editor` package on npm is the original version by NHN Cloud, which only supports Vue 2.
+Build the wrapper from the source of this repository instead, the result is written to `apps/vue-image-editor/dist`:
 
 ```sh
-npm install --save @toast-ui/vue-image-editor
+npm install
+npm run build:image-editor
+npm run build:vue
 ```
 
 ## 🔡 Usage
 
 ### Load
-
-- Using namespace
-
-  ```js
-  const ImageEditor = toastui.ImageEditor;
-  ```
 
 - Using module
 
@@ -63,18 +57,9 @@ npm install --save @toast-ui/vue-image-editor
   const { ImageEditor } = require('@toast-ui/vue-image-editor');
   ```
 
-- Using `<script>`
-
-  If you just add javascript file to your html, you use `toastui-vue-image-editor.js` downloaded. Insert `toastui-vue-image-editor.js` with `vue` in your html like this:
-
-  ```html
-  <script src="https://cdn.jsdelivr.net/npm/vue"></script>
-  <script src="path/to/toastui-vue-image-editor.js"></script>
-  ```
-
 - Using only Vue wrapper component (Single File Component)
 
-  `toastui-vue-image-editor.js` has all of the tui.ImageEditor. If you only need vue wrapper component, you can use `@toast-ui/vue-image-editor/src/ImageEditor.vue` like this:
+  If your application compiles Vue components itself, you can also use `@toast-ui/vue-image-editor/src/ImageEditor.vue` like this:
 
   ```js
   import ImageEditor from '@toast-ui/vue-image-editor/src/ImageEditor.vue';

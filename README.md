@@ -2,20 +2,18 @@
 
 > Full featured image editor using HTML5 Canvas. It's easy to use and provides powerful filters.
 
-[![github version](https://img.shields.io/github/release/nhn/tui.image-editor.svg)](https://github.com/nhn/tui.image-editor/releases/latest)
-[![npm version](https://img.shields.io/npm/v/tui-image-editor.svg)](https://www.npmjs.com/package/tui-image-editor)
+[![npm version](https://img.shields.io/npm/v/@jacob3/tui-image-editor.svg)](https://www.npmjs.com/package/@jacob3/tui-image-editor)
 [![license](https://img.shields.io/github/license/nhn/tui.image-editor.svg)](https://github.com/nhn/tui.image-editor/blob/master/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](https://github.com/nhn/tui.image-editor/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
 [![code with hearth by NHN Cloud](https://img.shields.io/badge/%3C%2F%3E%20with%20%E2%99%A5%20by-NHN_CLOUD-ff1414.svg)](https://github.com/nhn)
 
+This is a fork of [TOAST UI Image Editor](https://github.com/nhn/tui.image-editor) by [NHN Cloud](https://github.com/nhn). It is published as [`@jacob3/tui-image-editor`](https://www.npmjs.com/package/@jacob3/tui-image-editor). See [Upgrading to v4](apps/image-editor/README.md#-upgrading-to-v4) when you come from version 3.
+
 ## 📦 Packages
 
-- [toast-ui.image-editor](https://github.com/nhn/tui.image-editor/tree/master/apps/image-editor
-) - Plain JavaScript component implemented by [NHN Cloud](https://github.com/nhn).
-- [toast-ui.vue-image-editor](https://github.com/nhn/tui.image-editor/tree/master/apps/vue-image-editor
-) - **Vue** wrapper component is powered by [NHN Cloud](https://github.com/nhn).
-- [toast-ui.react-image-editor](https://github.com/nhn/tui.image-editor/tree/master/apps/react-image-editor
-) - **React** wrapper component is powered by [NHN Cloud](https://github.com/nhn).
+- [image-editor](apps/image-editor) - Plain JavaScript component, published as `@jacob3/tui-image-editor`.
+- [vue-image-editor](apps/vue-image-editor) - Wrapper component for **Vue 3**, not published on npm.
+- [react-image-editor](apps/react-image-editor) - Wrapper component for **React**, not published on npm.
 
 ![6 -20-2018 17-45-54](https://user-images.githubusercontent.com/35218826/41647896-7b218ae0-74b2-11e8-90db-d7805cc23e8c.gif)
 
@@ -45,9 +43,7 @@
 
 ## 🌏 Browser Support
 
-| <img src="https://user-images.githubusercontent.com/1215767/34348387-a2e64588-ea4d-11e7-8267-a43365103afe.png" alt="Chrome" width="16px" height="16px" /> Chrome | <img src="https://user-images.githubusercontent.com/1215767/34348590-250b3ca2-ea4f-11e7-9efb-da953359321f.png" alt="IE" width="16px" height="16px" /> Internet Explorer | <img src="https://user-images.githubusercontent.com/1215767/34348380-93e77ae8-ea4d-11e7-8696-9a989ddbbbf5.png" alt="Edge" width="16px" height="16px" /> Edge | <img src="https://user-images.githubusercontent.com/1215767/34348394-a981f892-ea4d-11e7-9156-d128d58386b9.png" alt="Safari" width="16px" height="16px" /> Safari | <img src="https://user-images.githubusercontent.com/1215767/34348383-9e7ed492-ea4d-11e7-910c-03b39d52f496.png" alt="Firefox" width="16px" height="16px" /> Firefox |
-| :--------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|                                                                               Yes                                                                                |                                                                                   10+                                                                                   |                                                                             Yes                                                                              |                                                                               Yes                                                                                |                                                                                Yes                                                                                 |
+The current versions of Chrome, Edge, Firefox and Safari. Internet Explorer is not supported.
 
 ## 💪 Has full features that stick to the basic.
 
@@ -112,7 +108,6 @@
 
 ### Can be used everywhere.
 
-- Widely supported in browsers including IE10.
 - Option to support various display sizes.
   (allows you to use the editor features on your web pages at least over **550 \* 450 sizes**)
 
@@ -153,6 +148,7 @@ Run npm scripts and develop yourself with the following process.
 Fork `develop` branch into your personal repository.
 Clone it to local computer. Install node modules.
 Before starting development, you should check if there are any errors.
+Node.js 24 or higher is required.
 
 ```sh
 $ git clone https://github.com/{your-personal-repo}/[[repo name]].git
@@ -169,7 +165,7 @@ For more information on PR's steps, please see links in the Contributing section
 
 ## 📙 Documents
 
-- [Getting Started](https://github.com/nhn/tui.image-editor/tree/master/docs/Basic-Tutorial.md)
+- [Getting Started](docs/Basic-Tutorial.md)
 - [Tutorial](https://github.com/nhn/tui.image-editor/tree/master/docs)
 - [Example](http://nhn.github.io/tui.image-editor/latest/tutorial-example01-includeUi)
 - [API](http://nhn.github.io/tui.image-editor/latest)

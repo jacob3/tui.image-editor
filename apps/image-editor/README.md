@@ -2,15 +2,15 @@
 
 > Full featured image editor using HTML5 Canvas. It's easy to use and provides powerful filters.
 
-[![npm version](https://img.shields.io/npm/v/tui-image-editor.svg)](https://www.npmjs.com/package/tui-image-editor)
+[![npm version](https://img.shields.io/npm/v/@jacob3/tui-image-editor.svg)](https://www.npmjs.com/package/@jacob3/tui-image-editor)
+
+This is a fork of [TOAST UI Image Editor](https://github.com/nhn/tui.image-editor) by [NHN Cloud](https://github.com/nhn).
 
 ## 🚩 Table of Contents
 
 - [Collect statistics on the use of open source](#Collect-statistics-on-the-use-of-open-source)
 - [Install](#-install)
-  - [Via Package Manager](#via-package-manager)
-  - [Via Contents Delivery Network (CDN)](#via-contents-delivery-network-cdn)
-  - [Download Source Files](#download-source-files)
+- [Upgrading to v4](#-upgrading-to-v4)
 - [Usage](#-usage)
   - [HTML](#html)
   - [JavaScript](#javascript)
@@ -38,53 +38,26 @@ tui.usageStatistics = false;
 
 ## 💾 Install
 
-The TOAST UI products can be installed by using the package manager or downloading the source directly.
-However, we highly recommend using the package manager.
-
-### Via Package Manager
-
-You can find TOAST UI products via the [npm](https://www.npmjs.com/) package manager.
-Be sure [Node.js](https://nodejs.org) is installed in the environment.
-
-#### npm
-
 ```sh
-$ npm install --save tui-image-editor # Latest version
-$ npm install --save tui-image-editor@<version> # Specific version
+npm install @jacob3/tui-image-editor
 ```
 
-### Via Contents Delivery Network (CDN)
+The package does not load its styles itself, import them in your application:
 
-TOAST UI products are available over the CDN powered by [NHN Cloud](https://www.toast.com).
-
-You can use the CDN as below.
-
-```html
-<link
-  rel="stylesheet"
-  href="https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.css"
-/>
-<script src="https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.js"></script>
+```js
+import 'tui-color-picker/dist/tui-color-picker.css';
+import '@jacob3/tui-image-editor/dist/tui-image-editor.css';
 ```
 
-If you want to use a specific version, use the tag name instead of `latest` in the URL.
+## 🚀 Upgrading to v4
 
-The CDN directory has the following structure.
+Version 4 bundles [fabric.js](https://fabricjs.com) 7 instead of 5, which resolves two security advisories. The options, methods and events of the editor work as in version 3, except for the following:
 
-```
-tui-image-editor/
-├─ latest/
-│  ├─ tui-image-editor.js
-│  ├─ tui-image-editor.min.js
-│  └─ tui-image-editor.css
-├─ v3.1.0/
-│  ├─ ...
-```
-
-### Download Source Files
-
-- [Download bundle files from `dist` folder](https://github.com/nhn/tui.image-editor/tree/production/dist)
-- [Download all sources for each version](https://github.com/nhn/tui.image-editor/releases)
+- Internet Explorer is no longer supported.
+- `changeShape()` ignores the `type` option. In version 3 it only changed the name of the type, not the shape itself.
+- Fabric is part of the bundle and is no longer installed as a separate dependency.
+- If you use the fabric objects or the fabric canvas of the editor directly, read the fabric upgrade guides for [version 6](https://fabricjs.com/docs/upgrading/upgrading-to-fabric-60/) and [version 7](https://fabricjs.com/docs/upgrading/upgrading-to-fabric-70/).
+- The Vue wrapper requires Vue 3.2 or higher.
 
 ## 🔨 Usage
 
@@ -105,7 +78,7 @@ Add the container element where TOAST UI ImageEditor will be created.
 Add dependencies & initialize ImageEditor class with given element to make an image editor.
 
 ```javascript
-const ImageEditor = require('tui-image-editor');
+const ImageEditor = require('@jacob3/tui-image-editor');
 const FileSaver = require('file-saver'); //to download edited image to local. Use after npm install file-saver
 const blackTheme = require('./js/theme/black-theme.js');
 const locale_ru_RU = {
@@ -137,7 +110,7 @@ const instance = new ImageEditor(document.querySelector('#tui-image-editor'), {
 Or
 
 ```javascript
-const ImageEditor = require('tui-image-editor');
+const ImageEditor = require('@jacob3/tui-image-editor');
 const instance = new ImageEditor(document.querySelector('#tui-image-editor'), {
   cssMaxWidth: 700,
   cssMaxHeight: 500,
@@ -163,7 +136,7 @@ If you use TypeScript, You must `import module = require('module')` on importing
 [`export =` and `import = require()`](https://www.typescriptlang.org/docs/handbook/modules.html#export--and-import--require)
 
 ```typescript
-import ImageEditor = require('tui-image-editor');
+import ImageEditor = require('@jacob3/tui-image-editor');
 const FileSaver = require('file-saver'); //to download edited image to local. Use after npm install file-saver
 
 const instance = new ImageEditor(document.querySelector('#tui-image-editor'), {

@@ -1,14 +1,11 @@
 # TOAST UI Image Editor for React
 
-> This is a React component wrapping [TOAST UI Image Editor](https://github.com/nhn/tui.image-editor).
-
-[![npm version](https://img.shields.io/npm/v/@toast-ui/react-image-editor.svg)](https://www.npmjs.com/package/@toast-ui/react-image-editor)
+> This is a React component wrapping [TOAST UI Image Editor](https://github.com/jacob3/tui.image-editor).
 
 ## 🚩 Table of Contents
 
 - [Collect statistics on the use of open source](#collect-statistics-on-the-use-of-open-source)
 - [Install](#-install)
-  - [Using npm](#using-npm)
 - [Usage](#-usage)
   - [Import](#Import)
   - [Props](#props)
@@ -32,10 +29,13 @@ tui.usageStatistics = false;
 
 ## 💾 Install
 
-### Using npm
+This wrapper is not published on npm. The `@toast-ui/react-image-editor` package on npm is the original version by NHN Cloud.
+Build the wrapper from the source of this repository instead, the result is written to `apps/react-image-editor/dist`:
 
 ```sh
-npm install --save @toast-ui/react-image-editor
+npm install
+npm run build:image-editor
+npm run build:react
 ```
 
 ## 📊 Usage

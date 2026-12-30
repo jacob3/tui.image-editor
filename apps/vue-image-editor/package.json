@@ -1,6 +1,6 @@
 {
   "name": "@toast-ui/vue-image-editor",
-  "version": "3.15.3",
+  "version": "4.0.0",
   "description": "TOAST UI Image-Editor for Vue",
   "main": "dist/toastui-vue-image-editor.js",
   "files": [
@@ -26,7 +26,6 @@
     "vue": "^3.5.48"
   },
   "dependencies": {
-    "fabric": "^7.4.0",
-    "tui-image-editor": "npm:@jacob3/tui-image-editor@^3.16.1"
+    "tui-image-editor": "npm:@jacob3/tui-image-editor@^4.0.0"
   }
 }
